@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aram Fili — Project Kickoff</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2E62D9;
+  --blue-mid:#1a3f9e;
+  --blue-dark:#0f2660;
+  --blue-pale:#eef3ff;
+  --blue-dim:rgba(46,98,217,0.08);
+  --blue-glow:rgba(46,98,217,0.18);
+  --tx:#0a0d14;
+  --t2:#2d3748;
+  --t3:#5a6a82;
+  --t4:#96a8c0;
+  --br:#dde3ef;
+  --br2:#edf0f7;
+  --s1:#f8f9fc;
+  --s2:#f1f4f9;
+  --grn:#059669;
+  --grn-dim:rgba(5,150,105,0.09);
+  --amb:#d97706;
+  --amb-dim:rgba(217,119,6,0.09);
+  --pur:#6d28d9;
+  --pur-dim:rgba(109,40,217,0.09);
+  --rose:#e11d48;
+  --rose-dim:rgba(225,29,72,0.08);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;background:#fff;font-family:'DM Sans',sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;}
+
+/* ─────────── NAV ─────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:52px;
+  background:rgba(255,255,255,0.96);
+  border-bottom:1px solid var(--br);
+  display:flex;align-items:center;padding:0 32px;
+  backdrop-filter:blur(16px);
+}
+.nbrand{
+  display:flex;align-items:center;gap:10px;
+  margin-right:32px;flex-shrink:0;
+}
+.nbrand-logo{
+  width:28px;height:28px;background:var(--blue);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+}
+.nbrand-logo svg{fill:#fff;width:14px;height:14px;}
+.nbrand-text{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);}
+.nbrand-text span{color:var(--blue);}
+
+.ntabs{display:flex;gap:2px;flex:1;overflow-x:auto;}
+.ntabs::-webkit-scrollbar{display:none;}
+.ntab{
+  padding:0 13px;height:52px;display:flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:500;color:var(--t3);
+  cursor:pointer;border:none;background:none;
+  font-family:'DM Sans',sans-serif;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+.ntab-num{
+  width:18px;height:18px;border-radius:5px;
+  background:var(--s2);color:var(--t4);
+  font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  transition:background .15s,color .15s;
+}
+.ntab:hover{color:var(--t2);}
+.ntab:hover .ntab-num{background:var(--blue-dim);color:var(--blue);}
+.ntab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600;}
+.ntab.active .ntab-num{background:var(--blue);color:#fff;}
+
+#pb{position:fixed;top:52px;left:0;right:0;height:2px;z-index:199;background:var(--br2);}
+#pbf{height:100%;background:linear-gradient(90deg,var(--blue-mid),var(--blue),#7ea8f5);transition:width .4s cubic-bezier(.4,0,.2,1);}
+
+/* ─────────── SLIDES ─────────── */
+#slides{position:fixed;top:54px;left:0;right:0;bottom:0;overflow:hidden;}
+.slide{position:absolute;inset:0;overflow-y:auto;display:none;scroll-behavior:smooth;}
+.slide.active{display:block;}
+.slide-inner{padding:48px 64px 72px;min-height:100%;}
+@keyframes sIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.slide.active .slide-inner{animation:sIn .3s ease;}
+
+/* ─────────── TYPE ─────────── */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:12px;
+}
+.eyebrow::before{content:'';display:block;width:20px;height:2px;background:var(--blue);border-radius:2px;}
+.stitle{font-family:'DM Serif Display',serif;font-style:italic;font-size:46px;line-height:1.06;color:var(--tx);margin-bottom:8px;}
+.ssub{font-size:15px;color:var(--t3);font-weight:300;margin-bottom:40px;line-height:1.6;max-width:680px;}
+
+/* ─────────── COVER ─────────── */
+#s0{display:none;}
+#s0.active{display:block;}
+#s0 .slide-inner{
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:calc(100vh - 54px);
+  background:
+    radial-gradient(ellipse 600px 500px at 80% 50%, rgba(46,98,217,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 300px at 10% 80%, rgba(46,98,217,0.04) 0%, transparent 60%),
+    #fff;
+}
+.cover-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue-dim);border:1px solid rgba(46,98,217,0.15);
+  border-radius:20px;padding:5px 14px;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:28px;width:fit-content;
+}
+.cover-kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+.cover-title{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:74px;line-height:1.02;margin-bottom:20px;
+  background:linear-gradient(135deg,var(--tx) 0%,var(--blue-mid) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.cover-title em{font-style:normal;-webkit-text-fill-color:var(--blue);}
+.cover-tagline{font-size:17px;color:var(--t3);font-weight:300;max-width:540px;line-height:1.65;margin-bottom:52px;}
+.cover-meta{display:flex;gap:0;margin-bottom:44px;border:1px solid var(--br);border-radius:12px;overflow:hidden;width:fit-content;}
+.meta-item{padding:16px 28px;border-right:1px solid var(--br);display:flex;flex-direction:column;gap:5px;}
+.meta-item:last-child{border-right:none;}
+.meta-label{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--t4);}
+.meta-val{font-size:14px;font-weight:700;color:var(--tx);}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--br);border-radius:12px;overflow:hidden;}
+.cstat{padding:22px 24px;border-right:1px solid var(--br);position:relative;overflow:hidden;}
+.cstat:last-child{border-right:none;}
+.cstat::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.cstat:hover::before{transform:scaleX(1);}
+.cstat-num{font-family:'DM Serif Display',serif;font-size:34px;color:var(--blue);line-height:1;}
+.cstat-label{font-size:11.5px;color:var(--t3);margin-top:5px;font-weight:500;}
+
+/* ─────────── UTILITY ─────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.full{grid-column:1/-1;}
+.span2{grid-column:span 2;}
+
+/* ─────────── CARDS ─────────── */
+.card{
+  background:#fff;border:1px solid var(--br);border-radius:12px;
+  padding:22px 24px;transition:border-color .2s,box-shadow .2s;
+}
+.card:hover{border-color:rgba(46,98,217,.25);box-shadow:0 4px 20px rgba(46,98,217,.07);}
+.card-label{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);margin-bottom:12px;}
+.card-title{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:8px;}
+.card-body{font-size:13.5px;color:var(--t2);line-height:1.65;}
+
+/* ─────────── PILLS ─────────── */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.pill{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid;}
+.p-blue{background:var(--blue-dim);color:var(--blue);border-color:rgba(46,98,217,.18);}
+.p-grn{background:var(--grn-dim);color:var(--grn);border-color:rgba(5,150,105,.18);}
+.p-amb{background:var(--amb-dim);color:var(--amb);border-color:rgba(217,119,6,.18);}
+.p-pur{background:var(--pur-dim);color:var(--pur);border-color:rgba(109,40,217,.18);}
+.p-gray{background:var(--s1);color:var(--t3);border-color:var(--br);}
+
+/* ─────────── VISION SLIDE ─────────── */
+.big-quote{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:22px;line-height:1.4;color:var(--blue);
+  border-left:3px solid var(--blue);padding-left:20px;
+  margin:4px 0 16px;
+}
+.feature-trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;}
+.ftrio-card{
+  background:var(--s1);border:1px solid var(--br);border-radius:10px;
+  padding:18px 20px;transition:all .2s;cursor:default;
+}
+.ftrio-card:hover{background:#fff;border-color:var(--blue);box-shadow:0 4px 16px var(--blue-dim);}
+.ftrio-icon{font-size:22px;margin-bottom:10px;}
+.ftrio-title{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:6px;}
+.ftrio-body{font-size:12.5px;color:var(--t3);line-height:1.55;}
+
+/* ─────────── EDGE SLIDE ─────────── */
+.edge-grid{display:flex;flex-direction:column;gap:10px;}
+.edge-card{
+  background:#fff;border:1px solid var(--br);border-radius:12px;
+  padding:0;overflow:hidden;cursor:pointer;
+  transition:border-color .2s,box-shadow .2s;
+}
+.edge-card:hover{border-color:var(--blue);box-shadow:0 4px 20px var(--blue-dim);}
+.edge-header{display:flex;align-items:center;gap:16px;padding:18px 22px;}
+.edge-ico{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:var(--blue-dim);
+}
+.edge-title-wrap{flex:1;}
+.edge-title{font-size:14.5px;font-weight:700;color:var(--tx);}
+.edge-tagline{font-size:12px;color:var(--t3);margin-top:2px;}
+.edge-badge{
+  font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  padding:3px 10px;border-radius:4px;background:var(--blue-dim);color:var(--blue);
+  white-space:nowrap;
+}
+.edge-badge.grn{background:var(--grn-dim);color:var(--grn);}
+.edge-badge.amb{background:var(--amb-dim);color:var(--amb);}
+.edge-expand{width:28px;height:28px;border-radius:6px;border:1px solid var(--br);background:var(--s1);display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.edge-expand svg{width:12px;height:12px;stroke:var(--t3);transition:transform .25s;}
+.edge-card.open .edge-expand svg{transform:rotate(180deg);}
+.edge-card.open .edge-expand{background:var(--blue-dim);border-color:var(--blue);}
+.edge-body{
+  font-size:13px;color:var(--t2);line-height:1.65;
+  padding:0 22px 0 80px;max-height:0;overflow:hidden;
+  transition:max-height .3s ease,padding .3s ease;
+}
+.edge-card.open .edge-body{max-height:200px;padding:0 22px 18px 80px;}
+
+/* ─────────── PLAN SLIDE ─────────── */
+.phase-nav{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;}
+.phase-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 20px;border-radius:10px;
+  border:1px solid var(--br);background:#fff;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .2s;text-align:left;
+}
+.phase-btn:hover{border-color:rgba(46,98,217,.3);box-shadow:0 2px 12px var(--blue-dim);}
+.phase-btn.active{border-color:var(--blue);background:var(--blue-dim);box-shadow:0 2px 12px var(--blue-glow);}
+.pbtn-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;transition:transform .2s;}
+.phase-btn.active .pbtn-dot{transform:scale(1.3);}
+.pbtn-text{display:flex;flex-direction:column;gap:2px;}
+.pbtn-tag{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--t4);}
+.phase-btn.active .pbtn-tag{color:var(--blue);}
+.pbtn-name{font-size:13px;font-weight:700;color:var(--tx);}
+
+.phase-panel{display:none;}
+.phase-panel.active{display:block;animation:sIn .25s ease;}
+
+.phase-header{
+  display:grid;grid-template-columns:280px 1fr;
+  border-radius:12px;overflow:hidden;border:1px solid var(--br);
+  margin-bottom:16px;
+}
+.ph-left{padding:28px 26px;display:flex;flex-direction:column;gap:8px;}
+.ph-tag{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.ph-name{font-family:'DM Serif Display',serif;font-size:24px;color:#fff;line-height:1.2;}
+.ph-time{font-size:12px;color:rgba(255,255,255,.7);font-weight:500;margin-top:auto;display:flex;align-items:center;gap:6px;}
+.ph-time::before{content:'';display:block;width:16px;height:1px;background:rgba(255,255,255,.4);}
+.ph-right{background:#fff;padding:24px 28px;}
+.ph-desc{font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:14px;}
+
+/* Feature accordion */
+.feat-section{margin-bottom:10px;}
+.feat-section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;background:var(--s1);border:1px solid var(--br);
+  border-radius:8px;cursor:pointer;transition:all .18s;user-select:none;
+}
+.feat-section-head:hover{background:var(--blue-dim);border-color:rgba(46,98,217,.2);}
+.feat-section-head.open{background:var(--blue-dim);border-color:var(--blue);border-radius:8px 8px 0 0;}
+.fsh-left{display:flex;align-items:center;gap:10px;}
+.fsh-dot{width:8px;height:8px;border-radius:50%;}
+.fsh-label{font-size:12px;font-weight:700;color:var(--tx);}
+.fsh-count{font-size:10px;color:var(--t4);font-family:'JetBrains Mono',monospace;background:var(--s2);padding:2px 7px;border-radius:4px;}
+.fsh-arrow svg{width:13px;height:13px;stroke:var(--t3);transition:transform .25s;}
+.feat-section-head.open .fsh-arrow svg{transform:rotate(180deg);}
+
+.feat-body{
+  border:1px solid var(--blue);border-top:none;
+  border-radius:0 0 8px 8px;overflow:hidden;
+  max-height:0;transition:max-height .35s ease;
+}
+.feat-section-head.open+.feat-body{max-height:2000px;}
+.feat-row{
+  display:grid;grid-template-columns:220px 1fr;
+  border-bottom:1px solid var(--br2);
+  transition:background .15s;
+}
+.feat-row:last-child{border-bottom:none;}
+.feat-row:hover{background:var(--s1);}
+.feat-name{
+  padding:11px 16px;font-size:12.5px;font-weight:600;color:var(--tx);
+  border-right:1px solid var(--br2);
+}
+.feat-desc{padding:11px 16px;font-size:12.5px;color:var(--t2);line-height:1.55;}
+
+/* ─────────── TEAM SLIDE ─────────── */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.team-card{
+  background:#fff;border:1px solid var(--br);border-radius:12px;
+  padding:20px;transition:all .2s;
+}
+.team-card:hover{border-color:rgba(46,98,217,.25);box-shadow:0 4px 20px rgba(46,98,217,.07);transform:translateY(-2px);}
+.tc-avatar{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;color:#fff;margin-bottom:12px;
+  font-family:'DM Serif Display',serif;
+}
+.tc-name{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:2px;}
+.tc-role{font-size:11px;font-weight:600;letter-spacing:.05em;margin-bottom:10px;}
+.tc-desc{font-size:12.5px;color:var(--t3);line-height:1.6;margin-bottom:12px;}
+.tc-owns{display:flex;flex-wrap:wrap;gap:5px;}
+
+.client-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.client-card{
+  background:#fff;border:1px solid var(--br);border-radius:12px;
+  padding:22px;transition:all .2s;
+}
+.client-card:hover{border-color:rgba(5,150,105,.3);box-shadow:0 4px 20px var(--grn-dim);transform:translateY(-2px);}
+
+/* ─────────── HOW WE WORK ─────────── */
+.rhythm-list{display:flex;flex-direction:column;gap:8px;}
+.rhythm-item{
+  display:grid;grid-template-columns:90px 1fr auto;
+  align-items:center;gap:16px;
+  padding:14px 18px;background:#fff;border:1px solid var(--br);border-radius:10px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.rhythm-item:hover{border-color:rgba(46,98,217,.25);box-shadow:0 2px 12px var(--blue-dim);}
+.rhythm-time{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--blue);}
+.rhythm-desc{font-size:13.5px;color:var(--t2);line-height:1.5;}
+.rhythm-desc strong{color:var(--tx);}
+.rhythm-badge{
+  font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  padding:3px 9px;border-radius:4px;white-space:nowrap;
+}
+.rb-blue{background:var(--blue-dim);color:var(--blue);}
+.rb-grn{background:var(--grn-dim);color:var(--grn);}
+.rb-amb{background:var(--amb-dim);color:var(--amb);}
+
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tool-item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:14px 16px;background:var(--s1);border:1px solid var(--br);border-radius:10px;
+  transition:all .2s;
+}
+.tool-item:hover{background:#fff;border-color:var(--blue);box-shadow:0 2px 10px var(--blue-dim);}
+.tool-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.tool-name{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:3px;}
+.tool-desc{font-size:12px;color:var(--t3);line-height:1.5;}
+
+.scope-row{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;border-bottom:1px solid var(--br2);
+}
+.scope-row:last-child{border-bottom:none;}
+.scope-check{
+  width:20px;height:20px;border-radius:5px;background:var(--grn-dim);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.scope-check svg{width:11px;height:11px;stroke:var(--grn);}
+.scope-text{font-size:13px;color:var(--t2);line-height:1.55;}
+
+/* ─────────── SUCCESS ─────────── */
+.milestones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px;}
+.milestone{
+  border-radius:14px;overflow:hidden;border:1px solid var(--br);
+  display:flex;flex-direction:column;transition:all .2s;cursor:default;
+}
+.milestone:hover{box-shadow:0 8px 32px rgba(0,0,0,.07);transform:translateY(-3px);}
+.ms-top{padding:22px 22px 18px;}
+.ms-time{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;}
+.ms-headline{font-family:'DM Serif Display',serif;font-size:20px;line-height:1.25;color:#fff;}
+.ms-body{padding:16px 22px;background:#fff;flex:1;}
+.ms-body p{font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:12px;}
+
+/* ─────────── NEXT STEPS ─────────── */
+.action-grid{display:flex;flex-direction:column;gap:8px;}
+.action{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px 20px;background:#fff;border:1px solid var(--br);border-radius:10px;
+  transition:all .2s;
+}
+.action:hover{border-color:rgba(46,98,217,.25);box-shadow:0 3px 14px var(--blue-dim);}
+.aw{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:5px;white-space:nowrap;flex-shrink:0;margin-top:2px;
+}
+.aw-david{background:var(--blue-dim);color:var(--blue);}
+.aw-aram{background:var(--grn-dim);color:var(--grn);}
+.aw-sara{background:var(--pur-dim);color:var(--pur);}
+.aw-team{background:var(--s1);color:var(--t3);border:1px solid var(--br);}
+.action-text{font-size:13.5px;color:var(--t2);line-height:1.5;}
+.action-when{font-size:11px;color:var(--t4);margin-top:3px;font-family:'JetBrains Mono',monospace;}
+
+.banner{
+  margin-top:18px;padding:18px 24px;
+  background:linear-gradient(135deg,var(--blue-mid),var(--blue));
+  border-radius:12px;display:flex;align-items:center;gap:16px;
+  box-shadow:0 6px 24px rgba(46,98,217,.25);
+}
+.banner-ico{font-size:24px;}
+.banner-text{font-size:14px;color:#fff;font-weight:600;line-height:1.5;opacity:.95;}
+
+/* ─────────── SECTION LABEL ─────────── */
+.sh{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t4);margin-bottom:12px;}
+.divider{height:1px;background:var(--br);margin:24px 0;}
+.infobar{
+  display:flex;gap:32px;padding:14px 20px;
+  background:var(--s1);border:1px solid var(--br);border-radius:10px;
+  margin-top:12px;
+}
+.infobar-item label{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--t4);display:block;margin-bottom:3px;}
+.infobar-item span{font-size:13px;color:var(--t2);font-weight:500;}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nbrand">
+    <div class="nbrand-logo">
+      <svg viewBox="0 0 14 14"><rect x="0" y="0" width="6" height="6" rx="1.5"/><rect x="8" y="0" width="6" height="6" rx="1.5"/><rect x="0" y="8" width="6" height="6" rx="1.5"/><rect x="8" y="8" width="6" height="3" rx="1.5"/></svg>
+    </div>
+    <div class="nbrand-text">RAINCODE × <span>ARAM FILI</span></div>
+  </div>
+  <div class="ntabs" id="tabs"></div>
+</nav>
+<div id="pb"><div id="pbf"></div></div>
+
+<div id="slides">
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════ -->
+<div class="slide" id="s0">
+<div class="slide-inner">
+  <div class="cover-kicker">Project Kickoff · Stockholm 2025</div>
+  <div class="cover-title">Let's build something<br>the market <em>hasn't seen.</em></div>
+  <div class="cover-tagline">Today we align on the vision, the full product plan, and exactly how we're going to work together. By the time we leave this room, week one has already started.</div>
+  <div class="cover-meta">
+    <div class="meta-item"><div class="meta-label">Client</div><div class="meta-val">Aram Fili</div></div>
+    <div class="meta-item"><div class="meta-label">Delivered by</div><div class="meta-val">Raincode Sweden AB</div></div>
+    <div class="meta-item"><div class="meta-label">First delivery</div><div class="meta-val">Week 4</div></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     VISION
+══════════════════════════════════════════ -->
+<div class="slide" id="s1">
+<div class="slide-inner">
+  <div class="eyebrow">Zone 1</div>
+  <div class="stitle">The Vision</div>
+  <div class="ssub">A living system where every campaign, every creator, every outcome feeds back into the platform — making every future campaign smarter, faster, and more profitable than the last.</div>
+
+  <div class="g2" style="margin-bottom:14px;">
+    <div class="card" style="border-left:3px solid var(--blue);">
+      <div class="card-label">What we're building</div>
+      <div class="card-title">The end-to-end influencer campaign platform.</div>
+      <div class="card-body">Brands post a brief. Influencers discover it, apply, and submit their content. The brand reviews, approves, and publishes — all in one place. No spreadsheets, no Whatsapp chains, no chasing invoices over email. One platform that owns the full lifecycle — and gets smarter with every single campaign that runs through it.</div>
+      <div class="pills">
+        <div class="pill p-blue">Campaign briefs</div>
+        <div class="pill p-blue">Creator applications</div>
+        <div class="pill p-blue">Draft review</div>
+        <div class="pill p-blue">Auto-payments</div>
+        <div class="pill p-blue">Analytics</div>
+      </div>
+    </div>
+    <div class="card" style="background:var(--s1);">
+      <div class="card-label">The problem we're solving</div>
+      <div class="big-quote">"A multi-billion dollar industry running on spreadsheets."</div>
+      <div class="card-body">Campaigns over Whatsapp. Contracts in email threads. Payments chased manually. Stats self-reported and unverified. No shared record of what worked, what didn't, or why. The data that should be making brands smarter is scattered across a dozen tools and lost after every campaign. We're building the single system that captures all of it — and puts it to work.</div>
+    </div>
+  </div>
+
+  <div class="feature-trio">
+    <div class="ftrio-card">
+      <div class="ftrio-icon">🏷️</div>
+      <div class="ftrio-title">For brands</div>
+      <div class="ftrio-body">Post briefs, browse verified profiles, review drafts, approve in one click, track performance. No more running campaigns across five different tools.</div>
+      <div class="pills"><div class="pill p-blue">Brief builder</div><div class="pill p-blue">Draft approval</div><div class="pill p-blue">ROI reporting</div></div>
+    </div>
+    <div class="ftrio-card">
+      <div class="ftrio-icon">🎬</div>
+      <div class="ftrio-title">For creators</div>
+      <div class="ftrio-body">Browse open campaigns, apply with a verified profile, submit drafts, get structured feedback, and get paid automatically on approval. Simple from start to finish.</div>
+      <div class="pills"><div class="pill p-grn">Campaign feed</div><div class="pill p-grn">Draft submission</div><div class="pill p-grn">Auto-pay</div></div>
+    </div>
+    <div class="ftrio-card">
+      <div class="ftrio-icon">🧠</div>
+      <div class="ftrio-title">Long-term vision</div>
+      <div class="ftrio-body">Every campaign makes the matching smarter. The platform accumulates performance data no competitor can replicate. The data moat builds itself.</div>
+      <div class="pills"><div class="pill p-pur">AI matching</div><div class="pill p-pur">Data flywheel</div><div class="pill p-pur">Market leader</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border:2px dashed var(--br);background:var(--s1);text-align:center;padding:40px 32px;margin-top:14px;">
+    <div style="font-size:28px;margin-bottom:14px;">🎙️</div>
+    <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:var(--tx);margin-bottom:12px;">Aram, tell us your story.</div>
+    <div style="font-size:14px;color:var(--t3);line-height:1.7;max-width:580px;margin:0 auto;">How did you come up with the idea? What did you see in the market that no one else was solving? What made you decide this was the one to build? The team building this product deserves to understand the full picture — not just the spec, but the conviction behind it.</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BRANDING
+══════════════════════════════════════════ -->
+<div class="slide" id="s2">
+<div class="slide-inner">
+  <div class="eyebrow">Zone 2</div>
+  <div class="stitle">Branding</div>
+  <div class="ssub">Before we build the product, we align on how it looks and feels. The frontend developer will lead this conversation.</div>
+
+  <div class="g2" style="margin-bottom:14px;">
+    <div class="card" style="border-left:3px solid var(--blue);">
+      <div class="card-label">How this works</div>
+      <div class="card-title">Our frontend developer will come with questions and references.</div>
+      <div class="card-body" style="margin-bottom:16px;">Before any UI is built, we run a short branding session. The frontend developer will share visual references — platforms, apps, and design styles — and ask Aram a set of focused questions to understand the look and feel of the product. From that conversation, Raincode proposes a visual direction for sign-off before development starts.</div>
+      <div class="pills">
+        <div class="pill p-blue">Visual references</div>
+        <div class="pill p-blue">Colour & typography</div>
+        <div class="pill p-blue">Brand tone</div>
+        <div class="pill p-blue">Component style</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card" style="background:var(--s1);">
+        <div class="card-label">What Aram brings to this</div>
+        <div class="card-body">Any platforms, apps, or brands whose visual style you admire — competitors or otherwise. Screenshots, links, references. Even vague direction ("clean and premium" or "bold and energetic") is a useful starting point. The more Aram shares, the faster we align.</div>
+      </div>
+      <div class="card" style="background:var(--blue-dim);border-color:rgba(46,98,217,.2);">
+        <div class="card-label" style="color:var(--blue);">What Raincode delivers</div>
+        <div class="card-body">A full visual direction proposal — colour palette, typography, component examples — before a single production screen is built. Aram signs off, then the whole product is built consistently to that spec.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;padding:48px 32px;background:var(--s1);border:2px dashed var(--br);">
+    <div style="font-size:32px;margin-bottom:16px;">🎨</div>
+    <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:var(--tx);margin-bottom:10px;">Aram, do you have any visual references you can share today?</div>
+    <div style="font-size:14px;color:var(--t3);max-width:480px;margin:0 auto;">Platforms, apps, brands, colour palettes, anything. Share them in Slack as soon as it's set up and our frontend developer will prepare the branding session.</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PLAN
+══════════════════════════════════════════ -->
+<div class="slide" id="s3">
+<div class="slide-inner">
+  <div class="eyebrow">Zone 3</div>
+  <div class="stitle">The Plan</div>
+  <div class="ssub">Four phases delivered across 5.5 months. Not an MVP — a production-ready platform built to scale from day one.</div>
+
+  <div class="phase-nav">
+    <button class="phase-btn active" id="pb-poc" onclick="showPhase('poc',this)">
+      <div class="pbtn-dot" style="background:#1a3f9e;"></div>
+      <div class="pbtn-text"><div class="pbtn-tag">Phase 1 · Entry Point</div><div class="pbtn-name">POC — Weeks 1–4</div></div>
+    </button>
+    <button class="phase-btn" id="pb-mvp" onclick="showPhase('mvp',this)">
+      <div class="pbtn-dot" style="background:var(--blue);"></div>
+      <div class="pbtn-text"><div class="pbtn-tag">Phase 2 · Full Platform</div><div class="pbtn-name">Production Platform — Months 2–4</div></div>
+    </button>
+    <button class="phase-btn" id="pb-intel" onclick="showPhase('intel',this)">
+      <div class="pbtn-dot" style="background:var(--grn);"></div>
+      <div class="pbtn-text"><div class="pbtn-tag">Phase 3 · Intelligence Layer</div><div class="pbtn-name">Standard AI — Month 5</div></div>
+    </button>
+    <button class="phase-btn" id="pb-auto" onclick="showPhase('auto',this)">
+      <div class="pbtn-dot" style="background:var(--pur);"></div>
+      <div class="pbtn-text"><div class="pbtn-tag">Phase 4 · Autonomous Layer</div><div class="pbtn-name">Advanced AI — Month 5.5</div></div>
+    </button>
+  </div>
+
+  <!-- POC -->
+  <div class="phase-panel active" id="pp-poc">
+    <div class="phase-header">
+      <div class="ph-left" style="background:#1a3f9e;">
+        <div class="ph-tag">Phase 1 · Entry Point</div>
+        <div class="ph-name">POC — Proof of Concept</div>
+        <div class="ph-time">Weeks 1–4</div>
+      </div>
+      <div class="ph-right">
+        <div class="ph-desc">Prove the core loop works end to end. A brand creates a brief. An influencer finds it, applies, and submits a draft. The brand reviews it. Engineering foundations are set up once here and reused for the lifetime of the product.</div>
+        <div class="pills"><div class="pill p-gray">Campaign creation</div><div class="pill p-gray">Influencer application</div><div class="pill p-gray">Draft submission</div><div class="pill p-gray">Basic AI review</div><div class="pill p-gray">Instagram OAuth</div><div class="pill p-gray">Skeleton iOS · Android · Web</div></div>
+      </div>
+    </div>
+    <div id="fs-poc">
+      <div class="feat-section">
+        <div class="feat-section-head open" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:#1a3f9e;"></div><div class="fsh-label">Infrastructure</div><div class="fsh-count">4 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">AWS environment setup</div><div class="feat-desc">Account structure for dev, staging, and prod</div></div>
+          <div class="feat-row"><div class="feat-name">CI/CD pipelines</div><div class="feat-desc">GitHub Actions with rollback</div></div>
+          <div class="feat-row"><div class="feat-name">Infrastructure as Code</div><div class="feat-desc">No manual console changes in shared environments</div></div>
+          <div class="feat-row"><div class="feat-name">Initial DB Schema</div><div class="feat-desc">Campaign performance tables in place from day one, ready to fill as campaigns run</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:#1a3f9e;"></div><div class="fsh-label">Auth & Profiles</div><div class="fsh-count">4 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Brand sign-up</div><div class="feat-desc">Self-service registration. Profile queued in admin for review and approval before access</div></div>
+          <div class="feat-row"><div class="feat-name">Influencer sign-up</div><div class="feat-desc">Self-service registration. Stats and background reviewed by admin before approval</div></div>
+          <div class="feat-row"><div class="feat-name">Admin dashboard skeleton</div><div class="feat-desc">Approval queues for both sides, basic user list, ability to action records. Polished in Phase 2</div></div>
+          <div class="feat-row"><div class="feat-name">Instagram OAuth</div><div class="feat-desc">One platform only at POC. TikTok and YouTube wait for Phase 2</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:#1a3f9e;"></div><div class="fsh-label">Campaign Flow</div><div class="fsh-count">5 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Brand creates brief</div><div class="feat-desc">Form-based brief creation, written to the campaign table</div></div>
+          <div class="feat-row"><div class="feat-name">Influencer applies</div><div class="feat-desc">Browse open campaigns, submit applications, brand reviews and accepts</div></div>
+          <div class="feat-row"><div class="feat-name">Draft submission</div><div class="feat-desc">Influencer uploads draft content tied to the campaign record</div></div>
+          <div class="feat-row"><div class="feat-name">AI Draft Reviewer (core)</div><div class="feat-desc">Basic checks. Full feature set comes in Phase 2</div></div>
+          <div class="feat-row"><div class="feat-name">Push notifications</div><div class="feat-desc">State-change notifications across the five core actions. Email and SMS deferred</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:#1a3f9e;"></div><div class="fsh-label">Platforms</div><div class="fsh-count">1 feature</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">iOS, Android, Web</div><div class="feat-desc">All three from POC, skeleton only. Production polish and App Store submission are Phase 2 work</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTION PLATFORM -->
+  <div class="phase-panel" id="pp-mvp">
+    <div class="phase-header">
+      <div class="ph-left" style="background:var(--blue);">
+        <div class="ph-tag">Phase 2 · Full Platform</div>
+        <div class="ph-name">Production-Ready Platform</div>
+        <div class="ph-time">Months 2–5</div>
+      </div>
+      <div class="ph-right">
+        <div class="ph-desc">Everything needed to run real campaigns with real money. Full marketplace, logistics, conduct rules, reporting, and store-ready apps. This is the complete platform — not a stepping stone. Real brands and real influencers use it for live paid campaigns from launch.</div>
+        <div class="pills"><div class="pill p-blue">Full marketplace</div><div class="pill p-blue">Payments & invoicing</div><div class="pill p-blue">TikTok + YouTube OAuth</div><div class="pill p-blue">Full AI reviewer</div><div class="pill p-blue">App Store launch</div><div class="pill p-blue">Logistics & tracking</div><div class="pill p-blue">Conduct & rewards</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Marketplace & Flow</div><div class="fsh-count">7 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Full campaign marketplace</div><div class="feat-desc">Brands publish briefs, influencers browse and apply, full audit trail of every interaction</div></div>
+          <div class="feat-row"><div class="feat-name">Video pitch system</div><div class="feat-desc">Influencers send video pitches directly. Brands review, negotiate, accept or reject</div></div>
+          <div class="feat-row"><div class="feat-name">Last-minute marketplace</div><div class="feat-desc">Brands post urgent short-window campaigns, available influencers grab them instantly</div></div>
+          <div class="feat-row"><div class="feat-name">Campaign push notifications</div><div class="feat-desc">When a brief launches, all relevant influencers are notified automatically</div></div>
+          <div class="feat-row"><div class="feat-name">Date change management</div><div class="feat-desc">If an influencer reschedules, all parties notified automatically. No phone calls</div></div>
+          <div class="feat-row"><div class="feat-name">Emergency stop button</div><div class="feat-desc">One button pauses all active campaigns instantly with push, email, and SMS to all parties</div></div>
+          <div class="feat-row"><div class="feat-name">Automated draft reminders</div><div class="feat-desc">Reminders sent to influencers as deadlines approach with no submission</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Influencer Side</div><div class="fsh-count">8 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Creator OS</div><div class="feat-desc">Income tracking, performance history, calibrated pricing, reputation and ratings on profile</div></div>
+          <div class="feat-row"><div class="feat-name">Influencer portfolio</div><div class="feat-desc">Previous collaborations, content style, audience data, platform reach — browsable by brands</div></div>
+          <div class="feat-row"><div class="feat-name">5-package builder</div><div class="feat-desc">Per platform and per format, with discount logic and ambassadorship tiers (e.g. 5 IG + 5 TikTok at 20%)</div></div>
+          <div class="feat-row"><div class="feat-name">TikTok & YouTube OAuth</div><div class="feat-desc">One-click connection. Stats pulled automatically</div></div>
+          <div class="feat-row"><div class="feat-name">Budget goals</div><div class="feat-desc">Income targets with progress tracking</div></div>
+          <div class="feat-row"><div class="feat-name">Follow feed</div><div class="feat-desc">Follow brands and other influencers, see updates and campaign activity</div></div>
+          <div class="feat-row"><div class="feat-name">Calendar</div><div class="feat-desc">Deadline and campaign date management on a personal calendar view</div></div>
+          <div class="feat-row"><div class="feat-name">Profile score</div><div class="feat-desc">Uber-style rating accumulated across campaigns. Visible to brands during matching</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Brand Side</div><div class="fsh-count">6 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Brand budget goals</div><div class="feat-desc">Real-time campaign spend tracking with projections</div></div>
+          <div class="feat-row"><div class="feat-name">Sales account tracking</div><div class="feat-desc">Whoever brought in the client is attributed all revenue from that account</div></div>
+          <div class="feat-row"><div class="feat-name">Country & admin management</div><div class="feat-desc">Admins assigned per country or region. Per-region scoping of access</div></div>
+          <div class="feat-row"><div class="feat-name">Market-by-market views</div><div class="feat-desc">Campaign performance viewable country by country</div></div>
+          <div class="feat-row"><div class="feat-name">Multi-language</div><div class="feat-desc">English and Swedish across the platform</div></div>
+          <div class="feat-row"><div class="feat-name">Rule-based recommendations</div><div class="feat-desc">Suggests influencers by category, ratings, and budget. AI matching arrives in Phase 3</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Payments & Ops</div><div class="fsh-count">6 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Payment integration</div><div class="feat-desc">Dual-direction payouts, multi-currency. Brands pay, influencers get paid, fully auditable</div></div>
+          <div class="feat-row"><div class="feat-name">Invoicing system</div><div class="feat-desc">Brands invoiced, influencers invoiced for income, automated and visible on both sides</div></div>
+          <div class="feat-row"><div class="feat-name">Ratings system</div><div class="feat-desc">Post-campaign brand ratings on influencer profiles. Attribution shown per brand</div></div>
+          <div class="feat-row"><div class="feat-name">Content archiving</div><div class="feat-desc">Submitted content stored against the campaign record for later reference</div></div>
+          <div class="feat-row"><div class="feat-name">Security hardening</div><div class="feat-desc">Pen test, dependency audit, secrets review, API rate limiting</div></div>
+          <div class="feat-row"><div class="feat-name">App Store submission</div><div class="feat-desc">iOS and Android store-ready builds submitted and approved before launch</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Reporting</div><div class="fsh-count">3 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Live reporting dashboard</div><div class="feat-desc">Reach, engagement, conversions, cost per result. Filterable by influencer, platform, country, brand</div></div>
+          <div class="feat-row"><div class="feat-name">PDF export</div><div class="feat-desc">One-click report export for client and internal use</div></div>
+          <div class="feat-row"><div class="feat-name">Reporting structure</div><div class="feat-desc">Schema ready for unified organic and paid view. Paid integration lands in Phase 4</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Help & AI</div><div class="fsh-count">2 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Help button & chat</div><div class="feat-desc">Available to both sides. Routes to admin for direct support, with chat history retained</div></div>
+          <div class="feat-row"><div class="feat-name">Full AI Draft Reviewer</div><div class="feat-desc">Wrong environment, audio issues, text readability, wrong discount codes. Sub-60-second feedback. Mood board match comes in Phase 4</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Logistics & Tracking</div><div class="fsh-count">5 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Address handoff</div><div class="feat-desc">Influencer address captured at acceptance, passed to the brand automatically</div></div>
+          <div class="feat-row"><div class="feat-name">Tracking ID capture</div><div class="feat-desc">Tracking number pulled into the campaign record once the brand ships</div></div>
+          <div class="feat-row"><div class="feat-name">Pickup reminders</div><div class="feat-desc">Push and email alerts when the package arrives at pickup and before it expires</div></div>
+          <div class="feat-row"><div class="feat-name">Self-fulfilment flow</div><div class="feat-desc">Platform places the order itself when the brand provides codes or gift cards</div></div>
+          <div class="feat-row"><div class="feat-name">Failed-pickup handling</div><div class="feat-desc">Returned packages auto-flag the campaign for admin and trigger conduct rules</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--blue);"></div><div class="fsh-label">Conduct & Accountability</div><div class="fsh-count">7 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Onboarding agreement</div><div class="feat-desc">Influencers approve conduct rules and fees at sign-up</div></div>
+          <div class="feat-row"><div class="feat-name">Automated penalty deduction</div><div class="feat-desc">Agreed fees auto-deducted from pending earnings on confirmed violations</div></div>
+          <div class="feat-row"><div class="feat-name">Reminder cascade</div><div class="feat-desc">Two system reminders before every deadline, independent of courier alerts</div></div>
+          <div class="feat-row"><div class="feat-name">Reward points</div><div class="feat-desc">Points accrued for fast responses, on-time drafts, and on-time publishing</div></div>
+          <div class="feat-row"><div class="feat-name">Reward tiers</div><div class="feat-desc">Admin-configurable thresholds that trigger rewards (e.g. ten clean campaigns = hotel-night voucher)</div></div>
+          <div class="feat-row"><div class="feat-name">Low-rating feedback form</div><div class="feat-desc">Auto-emailed form to advertisers when they rate an influencer below a threshold</div></div>
+          <div class="feat-row"><div class="feat-name">Suspension workflow</div><div class="feat-desc">Repeated violations or low ratings flag for admin to warn, restrict, or suspend</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTELLIGENCE -->
+  <div class="phase-panel" id="pp-intel">
+    <div class="phase-header">
+      <div class="ph-left" style="background:var(--grn);">
+        <div class="ph-tag">Phase 3 · Intelligence Layer</div>
+        <div class="ph-name">Standard AI — Lower-Risk AI Layer</div>
+        <div class="ph-time">Month 6+</div>
+      </div>
+      <div class="ph-right">
+        <div class="ph-desc">The platform starts making decisions. AI-powered matching replaces rule-based recommendations. Brand safety scanning happens automatically. Performance prediction gives brands confidence before they commit budget. The data from Phases 1 and 2 starts paying dividends.</div>
+        <div class="pills"><div class="pill p-grn">AI matching engine</div><div class="pill p-grn">Brand safety scanner</div><div class="pill p-grn">Performance prediction</div><div class="pill p-grn">Sales intelligence</div><div class="pill p-grn">Amplification network</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--grn);"></div><div class="fsh-label">Intelligence Features</div><div class="fsh-count">6 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Brand Safety Scanner</div><div class="feat-desc">AI scans an influencer's recent public content for competitor associations, controversial statements, or inappropriate content before matching</div></div>
+          <div class="feat-row"><div class="feat-name">AI Matching Engine</div><div class="feat-desc">Reads the performance index. Multi-signal ranking against the brief, based on actual outcome data per creator × category × market</div></div>
+          <div class="feat-row"><div class="feat-name">Performance Prediction ★</div><div class="feat-desc">Pre-booking predicted reach, engagement rate, and CPR with confidence intervals calibrated to the brand's own history. Top-three differentiator</div></div>
+          <div class="feat-row"><div class="feat-name">Sales Intelligence Signals ★</div><div class="feat-desc">Proactive signals for the internal team: overperforming campaigns, inactive influencers, upcoming renewals. Top-three differentiator</div></div>
+          <div class="feat-row"><div class="feat-name">Influencer Health Score</div><div class="feat-desc">Dynamic score from delivery rate, draft approval rate, communication responsiveness, brief compliance, and campaign completion</div></div>
+          <div class="feat-row"><div class="feat-name">Amplification Network</div><div class="feat-desc">When a main influencer posts, a pre-approved network of smaller accounts reposts on a set schedule. Fully managed by the platform</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTONOMOUS -->
+  <div class="phase-panel" id="pp-auto">
+    <div class="phase-header">
+      <div class="ph-left" style="background:var(--pur);">
+        <div class="ph-tag">Phase 4 · Autonomous Layer & Data Moat</div>
+        <div class="ph-name">Advanced AI — The Differentiation Moat</div>
+        <div class="ph-time">Month 10+</div>
+      </div>
+      <div class="ph-right">
+        <div class="ph-desc">The platform becomes genuinely autonomous. AI agents manage pipelines on both sides. The matching engine is retrained on proprietary outcome data — no competitor can replicate it without years of history. Paid ads boosting unifies organic and paid in a single workflow.</div>
+        <div class="pills"><div class="pill p-pur">AI agents</div><div class="pill p-pur">Trend scanner</div><div class="pill p-pur">Mood board compliance</div><div class="pill p-pur">Paid ads boosting</div><div class="pill p-pur">ML matching upgrade</div><div class="pill p-pur">Data flywheel</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--pur);"></div><div class="fsh-label">Autonomous AI</div><div class="fsh-count">5 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">AI Agent — both sides</div><div class="feat-desc">Proactive, conversational, RAG-based. Manages creator pipelines, advises brands, writes pitches, handles reminders and submissions</div></div>
+          <div class="feat-row"><div class="feat-name">Trend Scanner</div><div class="feat-desc">Continuously scans TikTok and YouTube for trending formats, sounds, and visual styles by market</div></div>
+          <div class="feat-row"><div class="feat-name">Mood Board + Brief Compliance</div><div class="feat-desc">Brands build a mood board when creating campaigns. AI compares drafts against it and flags mismatches automatically</div></div>
+          <div class="feat-row"><div class="feat-name">AI Video Report Generator</div><div class="feat-desc">AI-narrated video summary of campaign results with animated data, performance highlights, and recommendations</div></div>
+          <div class="feat-row"><div class="feat-name">AI Chatbot</div><div class="feat-desc">Plain-language Q&A in-app: 'how do I set up this campaign', 'how is my Adidas campaign performing right now'</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--pur);"></div><div class="fsh-label">Paid Integration</div><div class="fsh-count">1 feature</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Paid Ads Boosting</div><div class="feat-desc">Campaigns pushed directly to Meta and TikTok Ads APIs from inside the platform. AI-recommended boosts surface automatically. Unifies with the organic reporting structure shipped in Phase 2</div></div>
+        </div>
+      </div>
+      <div class="feat-section">
+        <div class="feat-section-head" onclick="toggleSection(this)">
+          <div class="fsh-left"><div class="fsh-dot" style="background:var(--pur);"></div><div class="fsh-label">Data Moat</div><div class="fsh-count">3 features</div></div>
+          <div class="fsh-arrow"><svg viewBox="0 0 13 13" fill="none" stroke-width="2.2"><path d="M2 4.5l4.5 4.5 4.5-4.5"/></svg></div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-row"><div class="feat-name">Data Flywheel hardening</div><div class="feat-desc">Proprietary training pipeline reading from the performance index that has been accumulating since Phase 1</div></div>
+          <div class="feat-row"><div class="feat-name">ML matching upgrade</div><div class="feat-desc">Replaces the Phase 3 matching engine with a model trained on the platform's own outcome data. Rule-based ranking becomes learned ranking</div></div>
+          <div class="feat-row"><div class="feat-name">Trend prediction engine</div><div class="feat-desc">Predictive layer on top of the Trend Scanner. Forecasts which formats will rise in which markets based on accumulated history</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="infobar">
+    <div class="infobar-item"><label>Tech Stack</label><span>Next.js · React Native + Expo · Python · AWS</span></div>
+    <div class="infobar-item"><label>Repo</label><span>1 repo — monorepo covering frontend, mobile, and backend</span></div>
+    <div class="infobar-item"><label>Timeline</label><span>Full production-ready platform delivered in 5.5 months</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TEAM
+══════════════════════════════════════════ -->
+<div class="slide" id="s4">
+<div class="slide-inner">
+  <div class="eyebrow">Zone 4</div>
+  <div class="stitle">The Team</div>
+  <div class="ssub">Two sides, one mission. Everyone here is accountable for making this great.</div>
+
+  <div class="sh">Raincode</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="team-card">
+      <div class="tc-avatar" style="background:var(--blue);">D</div>
+      <div class="tc-name">David</div>
+      <div class="tc-role" style="color:var(--blue);">Project Manager</div>
+      <div class="tc-desc">Your main point of contact. Owns the Jira board, runs the weekly sessions, and handles all scope and budget conversations. If something isn't clear, David is the first call.</div>
+      <div class="tc-owns"><div class="pill p-blue" style="font-size:10px;">Client relationship</div><div class="pill p-blue" style="font-size:10px;">Jira</div><div class="pill p-blue" style="font-size:10px;">Scope</div></div>
+    </div>
+    <div class="team-card">
+      <div class="tc-avatar" style="background:var(--pur);">S</div>
+      <div class="tc-name">Sara</div>
+      <div class="tc-role" style="color:var(--pur);">Tech Lead</div>
+      <div class="tc-desc">Leads the dev team day to day. Owns architecture decisions, writes the project brief, and is responsible for technical quality across the repo.</div>
+      <div class="tc-owns"><div class="pill p-pur" style="font-size:10px;">Architecture</div><div class="pill p-pur" style="font-size:10px;">Dev team</div><div class="pill p-pur" style="font-size:10px;">Quality</div></div>
+    </div>
+    <div class="team-card">
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;border-radius:9px;background:#0891b2;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;font-family:'DM Serif Display',serif;flex-shrink:0;">A</div>
+        <div style="width:36px;height:36px;border-radius:9px;background:#0d9488;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;font-family:'DM Serif Display',serif;flex-shrink:0;">S</div>
+      </div>
+      <div class="tc-name">Developers</div>
+      <div class="tc-role" style="color:#0891b2;">Associate & Senior</div>
+      <div class="tc-desc">The build team. Cover frontend (Next.js, React Native), backend (Python, AWS), API, payments, OAuth integrations, and AI services. Everything that makes the product real.</div>
+      <div class="tc-owns"><div class="pill p-blue" style="font-size:10px;">Frontend</div><div class="pill p-grn" style="font-size:10px;">Backend</div><div class="pill p-grn" style="font-size:10px;">AI services</div></div>
+    </div>
+  </div>
+
+  <div class="sh">Client side</div>
+  <div class="g2">
+    <div class="client-card" style="border-color:rgba(5,150,105,.2);">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+        <div class="tc-avatar" style="background:var(--grn);margin-bottom:0;">A</div>
+        <div><div class="tc-name">Aram</div><div class="tc-role" style="color:var(--grn);">Product Owner & Founder</div></div>
+      </div>
+      <div class="tc-desc">The product vision lives here. Reviews everything we build, gives feedback, and signs off before anything goes live. His instinct about the market is the north star. Direct access, fast feedback, no gatekeeping.</div>
+      <div class="tc-owns"><div class="pill p-grn" style="font-size:10px;">Vision</div><div class="pill p-grn" style="font-size:10px;">Final approval</div><div class="pill p-grn" style="font-size:10px;">Market insight</div></div>
+    </div>
+    <div class="client-card" style="border:2px dashed var(--br);background:var(--s1);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;">
+      <div style="font-size:28px;margin-bottom:14px;">🤝</div>
+      <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:19px;color:var(--tx);margin-bottom:10px;">Who are the stakeholders from your side?</div>
+      <div style="font-size:13px;color:var(--t3);line-height:1.6;max-width:320px;">Are there other people who need visibility on the project — investors, partners, advisors? Let's make sure they're included in the right places from the start.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HOW WE WORK
+══════════════════════════════════════════ -->
+<div class="slide" id="s5">
+<div class="slide-inner">
+  <div class="eyebrow">Zone 5</div>
+  <div class="stitle">How We Work</div>
+  <div class="ssub">Predictable rhythm. Transparent communication. Scope that doesn't drift.</div>
+
+  <div class="g2" style="margin-bottom:16px;">
+    <div>
+      <div class="sh">Working Rhythm</div>
+      <div class="rhythm-list">
+        <div class="rhythm-item">
+          <div class="rhythm-time">Daily 11:00</div>
+          <div class="rhythm-desc"><strong>Internal standup</strong> — dev team syncs every morning at 11. Blockers surface fast, nothing sits unsolved overnight. Internal only.</div>
+          <div class="rhythm-badge rb-grn">Daily</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-time">Thu 09:30</div>
+          <div class="rhythm-desc"><strong>Weekly demo</strong> — Aram sees exactly what got built that week. Clickable, real, live on staging. No slideshows.</div>
+          <div class="rhythm-badge rb-blue">Weekly</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-time">Thu 13:00</div>
+          <div class="rhythm-desc"><strong>Planning session</strong> — review the backlog together and agree what the next sprint delivers. Aram has direct input on priority.</div>
+          <div class="rhythm-badge rb-blue">Weekly</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-time">Every Thu</div>
+          <div class="rhythm-desc"><strong>Deploy to staging</strong> — something new to interact with, every single week without exception.</div>
+          <div class="rhythm-badge rb-amb">Deploy</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sh">Tools</div>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <div class="tool-icon">💬</div>
+          <div><div class="tool-name">Slack</div><div class="tool-desc">All communication, three channels. David sends a Thursday report every week — what shipped, what's next.</div></div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-icon">📋</div>
+          <div><div class="tool-name">Jira</div><div class="tool-desc">Every task, bug, and change request. If it's not on Jira, it doesn't exist. This is how scope stays clean.</div></div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-icon">📁</div>
+          <div><div class="tool-name">Google Drive</div><div class="tool-desc">Project brief, wireframes, contracts, assets. Sara sends everything tonight.</div></div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-icon">🐙</div>
+          <div><div class="tool-name">GitHub</div><div class="tool-desc">1 monorepo, clean from day one. Frontend, mobile, and backend all live together. Sara shares access today.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">How scope stays clean</div>
+  <div class="card">
+    <div style="border-radius:8px;overflow:hidden;">
+      <div class="scope-row"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">Raincode tests first. Only when it passes internal QA does it go to Aram for review. No half-finished work in front of the client.</div></div>
+      <div class="scope-row"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">Change requests go on a Jira ticket. Changes that affect timeline or budget are flagged before implementation — never after.</div></div>
+      <div class="scope-row"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">Any scope change needs David to assess impact, then Aram to approve. No one goes around this process.</div></div>
+      <div class="scope-row"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">Thursday Slack report every week. What got done, what's blocked, what's coming. Aram is never in the dark.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SUCCESS
+══════════════════════════════════════════ -->
+<div class="slide" id="s6">
+<div class="slide-inner">
+  <div class="eyebrow">Zone 6</div>
+  <div class="stitle">What Success Looks Like</div>
+  <div class="ssub">Two milestones from Raincode's side — plus a question we need your answer to.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+    <div class="milestone">
+      <div class="ms-top" style="background:linear-gradient(135deg,#1a3f9e,var(--blue));">
+        <div class="ms-time" style="color:rgba(255,255,255,.7);">Week 4 — POC</div>
+        <div class="ms-headline">Something you can put in front of anyone and be proud of.</div>
+      </div>
+      <div class="ms-body">
+        <p>The full core loop works end to end. A brand posts a brief, an influencer applies, a draft is submitted and reviewed. It runs on real infrastructure — not a Figma prototype.</p>
+        <div class="pills"><div class="pill p-blue">Core loop live</div><div class="pill p-blue">Real infra</div><div class="pill p-blue">POC sign-off</div></div>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="ms-top" style="background:linear-gradient(135deg,#047857,var(--grn));">
+        <div class="ms-time" style="color:rgba(255,255,255,.7);">Month 5.5 — Full Delivery</div>
+        <div class="ms-headline">A production-ready platform with every feature shipped and live.</div>
+      </div>
+      <div class="ms-body">
+        <p>All four phases delivered. Payments, AI reviewer, TikTok & YouTube OAuth, logistics, conduct rules, intelligence layer, autonomous AI — the full product. In the App Store. Running real campaigns.</p>
+        <div class="pills"><div class="pill p-grn">All phases delivered</div><div class="pill p-grn">App stores</div><div class="pill p-grn">AI live</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border:2px dashed var(--br);background:var(--s1);text-align:center;padding:40px 32px;">
+    <div style="font-size:28px;margin-bottom:14px;">💬</div>
+    <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:22px;color:var(--tx);margin-bottom:12px;">Aram, what does success look like from your side — beyond the technical deliverables?</div>
+    <div style="font-size:14px;color:var(--t3);line-height:1.7;max-width:600px;margin:0 auto;">Is it a certain number of brands onboarded? A first campaign going live? Press coverage? A specific revenue milestone? Knowing what success means to you helps us stay aligned on what actually matters — not just what gets built.</div>
+  </div>
+
+  <div class="card" style="border-color:rgba(46,98,217,.2);background:var(--blue-dim);margin-top:14px;">
+    <div class="card-label" style="color:var(--blue);">Aram's guarantees from Raincode</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+      <div class="scope-row" style="padding:10px 0;border-bottom:none;"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">Every Thursday — something new to click through. Not a status update — something working.</div></div>
+      <div class="scope-row" style="padding:10px 0;border-bottom:none;"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">Nothing goes live without Aram's approval. Full stop.</div></div>
+      <div class="scope-row" style="padding:10px 0;border-bottom:none;"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">If something's off track, Aram hears from David before it becomes a problem.</div></div>
+      <div class="scope-row" style="padding:10px 0;border-bottom:none;"><div class="scope-check"><svg viewBox="0 0 11 11" fill="none" stroke-width="2"><path d="M2 5.5l2.5 2.5 4.5-4.5"/></svg></div><div class="scope-text">Raincode's reputation runs on what we ship. We treat this like our own product.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NEXT STEPS
+══════════════════════════════════════════ -->
+<div class="slide" id="s7">
+<div class="slide-inner">
+  <div class="eyebrow">Zone 7</div>
+  <div class="stitle">What Happens Now</div>
+  <div class="ssub">Every item is owned by someone in this room. Most happen today.</div>
+
+  <div class="action-grid">
+    <div class="action">
+      <div class="aw aw-aram">Aram</div>
+      <div><div class="action-text">Confirm Thursday 9:30 demo + 13:00 planning as the recurring weekly slots — or propose alternatives before end of day.</div><div class="action-when">→ Before we leave this meeting</div></div>
+    </div>
+    <div class="action">
+      <div class="aw aw-aram">Aram</div>
+      <div><div class="action-text">Share access to the old code repository with Sara. Even if messy — understanding what already exists saves time and potentially budget.</div><div class="action-when">→ Today</div></div>
+    </div>
+    <div class="action">
+      <div class="aw aw-david">David</div>
+      <div><div class="action-text">Set up the Slack workspace with the three project channels and invite Aram and Henrik.</div><div class="action-when">→ Today</div></div>
+    </div>
+    <div class="action">
+      <div class="aw aw-david">David</div>
+      <div><div class="action-text">Set up the Jira board with Sprint 1 structure and invite the full team. The first sprint starts this week.</div><div class="action-when">→ Today</div></div>
+    </div>
+    <div class="action">
+      <div class="aw aw-sara">Sara</div>
+      <div><div class="action-text">Send the full project brief, initial task breakdown, and repo structure to Google Drive. This is the written record of everything agreed today.</div><div class="action-when">→ Tonight</div></div>
+    </div>
+    <div class="action">
+      <div class="aw aw-team">Dev Team</div>
+      <div><div class="action-text">Each developer introduces themselves in the Slack project channel — name, role, and what they're responsible for on this project.</div><div class="action-when">→ Today</div></div>
+    </div>
+    <div class="action">
+      <div class="aw aw-aram">Aram</div>
+      <div><div class="action-text">Share any branding references or visual styles that inspire you. If nothing comes to mind, Raincode will propose three directions based on market research.</div><div class="action-when">→ Today or tomorrow morning</div></div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="banner-ico">🚀</div>
+    <div class="banner-text">Week 1 starts today. The first working demo is in four weeks. Let's build something the market hasn't seen before.</div>
+  </div>
+</div>
+</div>
+
+</div><!-- /slides -->
+
+<script>
+// Tab config
+const TABS = [
+  {id:'s0', label:'Cover'},
+  {id:'s1', label:'1 · Vision'},
+  {id:'s2', label:'2 · Branding'},
+  {id:'s3', label:'3 · The Plan'},
+  {id:'s4', label:'4 · Team'},
+  {id:'s5', label:'5 · How We Work'},
+  {id:'s6', label:'6 · Success'},
+  {id:'s7', label:'7 · Next Steps'},
+];
+
+let cur = 0;
+const tabsEl = document.getElementById('tabs');
+const pbf = document.getElementById('pbf');
+
+TABS.forEach((t,i) => {
+  const b = document.createElement('button');
+  b.className = 'ntab' + (i===0?' active':'');
+  b.innerHTML = `<span class="ntab-num">${i===0?'●':i}</span>${t.label}`;
+  b.onclick = () => go(i);
+  tabsEl.appendChild(b);
+});
+
+function go(i) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(b => b.classList.remove('active'));
+  document.getElementById(TABS[i].id).classList.add('active');
+  tabsEl.children[i].classList.add('active');
+  pbf.style.width = ((i/(TABS.length-1))*100)+'%';
+  cur = i;
+  tabsEl.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  document.getElementById(TABS[i].id).scrollTop = 0;
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') go(Math.min(cur+1,TABS.length-1));
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') go(Math.max(cur-1,0));
+});
+
+
+// Phase switcher
+function showPhase(id, btn) {
+  document.querySelectorAll('.phase-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pp-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Feature section accordion
+function toggleSection(head) {
+  const isOpen = head.classList.contains('open');
+  // close siblings in same phase panel
+  const panel = head.closest('.phase-panel');
+  if(panel) {
+    panel.querySelectorAll('.feat-section-head').forEach(h => h.classList.remove('open'));
+  }
+  if(!isOpen) head.classList.add('open');
+}
+
+go(0);
+</script>
+</body>
+</html>
